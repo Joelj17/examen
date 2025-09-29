@@ -9,14 +9,12 @@ import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Service;
 
-import java.net.URI;
-
 @Service
-public class CambiosProducer {
-    private static final Logger logger = LoggerFactory.getLogger(CambiosProducer.class);
+public class KafkaProducer {
+    private static final Logger logger = LoggerFactory.getLogger(KafkaProducer.class);
     private KafkaTemplate<String, String> kafkaTemplate;
     private EarthQuakeClient earthQuakeClient;
-    public CambiosProducer(KafkaTemplate<String, String> kafkaTemplate, EarthQuakeClient earthQuakeClient) {
+    public KafkaProducer(KafkaTemplate<String, String> kafkaTemplate, EarthQuakeClient earthQuakeClient) {
         this.kafkaTemplate = kafkaTemplate;
         this.earthQuakeClient = earthQuakeClient;
     }
